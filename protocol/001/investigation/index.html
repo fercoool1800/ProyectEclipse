@@ -1,28 +1,129 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+
     <title>ECLIPSE / THE FIRST TRACE</title>
-    <link rel="stylesheet" href="../protocol.css">
+
+    <!-- Styles -->
+<link rel="stylesheet" href="investigation.css?v=2">
+
+<!-- JavaScript modules -->
+<script defer src="case-k17.js?v=1"></script>
+<script defer src="supabase-client.js?v=1"></script>
+<script defer src="investigation.js?v=2"></script>
 </head>
+
 <body>
+
     <main class="shell">
+
+        <!-- Eclipse identity -->
         <header class="brand">
             ECLIPSE
-            <span class="brand-rule"></span>
+            <span></span>
         </header>
 
-        <section class="protocol">
-            <p class="eyebrow">PROTOCOL I / CASE K-17</p>
-            <h1>THE FIRST TRACE</h1>
-            <p class="description">
-                INVESTIGATION SYSTEM INITIALIZED.
-            </p>
+        <!-- Protocol information -->
+        <p class="eyebrow">
+            PROTOCOL I / CASE 001 / STATION K-17
+        </p>
+
+        <h1>THE FIRST TRACE</h1>
+
+        <p class="muted">
+            INVESTIGATION ACTIVE
+        </p>
+
+        <!-- Investigation navigation -->
+        <nav id="nav" aria-label="Investigation navigation">
+
+            <button data-view="brief">BRIEF</button>
+            <button data-view="A">FILE A</button>
+            <button data-view="B">FILE B</button>
+            <button data-view="C">FILE C</button>
+            <button data-view="notes">NOTES</button>
+            <button data-view="response">RESPONSE</button>
+
+        </nav>
+
+        <!-- Investigation workspace -->
+        <div id="workspace">
+
+            <!-- Primary evidence viewer -->
+            <article id="primary" aria-label="Evidence">
+            </article>
+
+            <!-- Secondary evidence viewer -->
+            <aside id="comparison" hidden>
+
+                <label for="compare">
+                    COMPARISON FILE
+                </label>
+
+                <select id="compare">
+                    <option>A</option>
+                    <option>B</option>
+                    <option selected>C</option>
+                </select>
+
+                <article id="secondary">
+                </article>
+
+            </aside>
+
+        </div>
+
+        <!-- Personal notes -->
+        <section id="notes" hidden>
+
+            <h2>PERSONAL NOTES</h2>
+
+            <label for="notepad">
+                Your observations
+            </label>
+
+            <textarea id="notepad" rows="12"></textarea>
+
         </section>
 
-        <footer>ECLIPSE ARCHIVE SYSTEM</footer>
+        <!-- Conclusion submission -->
+        <section id="response" hidden>
+
+            <h2>CONCLUSION SUBMISSION</h2>
+
+            <p>
+                Answer in your own words.
+                You may use Spanish or English.
+                Cite the files and observations
+                that support your reasoning.
+            </p>
+
+            <!-- Dynamically generated response form -->
+            <form id="answers"></form>
+
+            <!-- Submission notice -->
+            <p class="muted">
+                Your conclusion will be transmitted for evaluation.
+                You may export a local copy for your records.
+            </p>
+
+        </section>
+
+        <!-- Local storage status -->
+        <p id="storage" role="status" class="muted"></p>
+
+        <!-- Eclipse footer -->
+        <footer>
+            0x04A3 · ECLIPSE ARCHIVE SYSTEM
+        </footer>
+
     </main>
+
 </body>
+
 </html>

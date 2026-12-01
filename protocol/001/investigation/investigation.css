@@ -1,0 +1,388 @@
+
+/* ==========================================
+   ECLIPSE / PROTOCOL I
+   INVESTIGATION STATION
+   ========================================== */
+
+
+/* ==========================================
+   01. GLOBAL CONFIGURATION
+   ========================================== */
+
+:root {
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+
+    background: #000;
+    color: #eee;
+
+    font: 15px/1.65 Consolas, 'Courier New', monospace;
+}
+
+
+/* ==========================================
+   02. MAIN LAYOUT
+   ========================================== */
+
+.shell {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px 14px;
+}
+
+
+/* ==========================================
+   03. ECLIPSE IDENTITY
+   ========================================== */
+
+.brand {
+    text-align: center;
+    letter-spacing: .34em;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.brand span {
+    display: block;
+
+    width: 46px;
+    height: 1px;
+
+    background: #777;
+
+    margin: 18px auto;
+}
+
+
+/* ==========================================
+   04. TYPOGRAPHY
+   ========================================== */
+
+.eyebrow,
+.muted,
+footer {
+    color: #aaa;
+    font-size: .75rem;
+    letter-spacing: .08em;
+}
+
+h1 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    letter-spacing: .1em;
+}
+
+h2 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+h3 {
+    font-size: .85rem;
+    margin-top: 24px;
+}
+
+
+/* ==========================================
+   05. NAVIGATION
+   ========================================== */
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    background: #000;
+
+    padding: 10px 0;
+}
+
+button[aria-current="true"] {
+    background: #292929;
+    border-color: #ddd;
+}
+
+
+/* ==========================================
+   06. INTERACTIVE ELEMENTS
+   ========================================== */
+
+button,
+select,
+textarea,
+input[type="text"],
+input[type="email"] {
+    font: inherit;
+    color: inherit;
+
+    background: #101010;
+
+    border: 1px solid #555;
+    border-radius: 0;
+}
+
+button,
+select {
+    min-height: 44px;
+    padding: 8px;
+
+    cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+    outline: 2px solid #ddd;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   07. INVESTIGATION WORKSPACE
+   ========================================== */
+
+article,
+section {
+    min-width: 0;
+
+    background: #0c0c0c;
+    border: 1px solid #333;
+
+    padding: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+article p {
+    white-space: pre-line;
+}
+
+
+/* ==========================================
+   08. EVIDENCE TABLES
+   ========================================== */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    font-size: .8rem;
+}
+
+td,
+th {
+    border: 1px solid #333;
+
+    padding: 9px 6px;
+
+    text-align: left;
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+}
+
+th {
+    width: 36%;
+
+    font-weight: normal;
+    color: #bbb;
+}
+
+
+/* ==========================================
+   09. COMPARISON PANEL
+   ========================================== */
+
+#comparison {
+    display: none;
+}
+
+#compare {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   10. FORM ELEMENTS
+   ========================================== */
+
+label {
+    display: block;
+}
+
+textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 110px;
+
+    padding: 12px;
+    margin: 8px 0 22px;
+
+    resize: vertical;
+}
+
+
+/* ==========================================
+   11. CANDIDATE IDENTIFICATION
+   ========================================== */
+
+#answers input[type="text"],
+#answers input[type="email"] {
+    display: block;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px;
+    margin: 8px 0 16px;
+}
+
+
+/* ==========================================
+   12. DATA PROCESSING CONSENT
+   ========================================== */
+
+#answers label[for="candidate-consent"] {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin: 16px 0;
+
+    font-size: .8rem;
+    color: #bbb;
+
+    cursor: pointer;
+}
+
+#answers input[type="checkbox"] {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin: 3px 0 0;
+
+    accent-color: #aaa;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   13. SUBMISSION CONTROLS
+   ========================================== */
+
+#answers button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 12px;
+    padding: 12px;
+}
+
+#answers button[type="submit"] {
+    border-color: #aaa;
+}
+
+#answers button[type="button"] {
+    color: #aaa;
+    border-color: #444;
+}
+
+
+/* ==========================================
+   14. SYSTEM STATUS
+   ========================================== */
+
+#submission-status {
+    margin-top: 16px;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+#submission-status:empty {
+    display: none;
+}
+
+
+/* ==========================================
+   15. FOOTER
+   ========================================== */
+
+footer {
+    text-align: center;
+    margin: 40px 0 12px;
+}
+
+
+/* ==========================================
+   16. RESPONSIVE DESIGN / DESKTOP
+   ========================================== */
+
+@media (min-width: 900px) {
+
+    .shell {
+        padding: 35px 24px;
+    }
+
+    nav {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    /* Dual evidence workspace */
+
+    #workspace:has(#comparison:not([hidden])) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        gap: 16px;
+        align-items: start;
+    }
+
+    #comparison:not([hidden]) {
+        display: block;
+    }
+
+    article {
+        padding: 22px;
+    }
+
+    /* Submission controls */
+
+    #answers button {
+        display: inline-block;
+
+        width: auto;
+
+        margin-right: 8px;
+        padding: 12px 20px;
+    }
+}
